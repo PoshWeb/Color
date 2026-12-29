@@ -3,6 +3,6 @@
     <polygon points="40,20 45,20 60,50 35,80 32.5,80 55,50"/>
 </symbol>
 
-<use href='#psChevron' x='-12.5%' y='25%' height='50%' fill='#ff4444' class='red-fill' opacity='0.9' /> <use href='#psChevron' x='0%' y='25%' height='50%' fill='#228844' class='green-fill' opacity='0.9' /> <use href='#psChevron' x='12.5%' y='25%' height='50%' fill='#4488ff' class='blue-fill' opacity='0.9' />
+<use href='#psChevron' x='-20%' y='10%' height='80%' fill='#ff4444' class='red-fill' opacity='0.9' /> <use href='#psChevron' x='0%' y='10%' height='80%' fill='#228844' class='green-fill' opacity='0.9' /> <use href='#psChevron' x='20%' y='10%' height='80%' fill='#4488ff' class='blue-fill' opacity='0.9' />
 
 </svg>
