@@ -1,0 +1,52 @@
+<!-- Generated with EZOut 2.0.6: Install-Module EZOut or https://github.com/StartAutomating/EZOut -->
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>Color.RGBA</Name>
+      <ViewSelectedBy>
+        <TypeName>Color.RGBA</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <AutoSize />
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Red</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Green</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Blue</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Alpha</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>EmptyBlock</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Red</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Green</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Blue</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Alpha</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>EmptyBlock</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>
