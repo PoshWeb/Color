@@ -336,11 +336,11 @@ $Property = @(
         public string ANSI {
             get {
                 StringBuilder sb = new StringBuilder();
-                sb.Append(this.Red);
+                sb.Append(String.Format("{0:x2}", color.Red));
                 sb.Append("/");
-                sb.Append(this.Green);
+                sb.Append(String.Format("{0:x2}", color.Green));
                 sb.Append("/");
-                sb.Append(this.Blue);
+                sb.Append(String.Format("{0:x2}", color.Blue));                
                 return sb.ToString();
             }
         }
@@ -440,16 +440,7 @@ $Method = @(
             sb.Append((char)27);
             sb.Append("[39m");
             return sb.ToString();
-        }
-            
-        public string ToString(string message, int x, int y) {
-            StringBuilder sb = new StringBuilder();
-            sb.Append($TypeName.SetTerminalForegroundColor(this));
-            sb.Append(message);
-            sb.Append((char)27);
-            sb.Append("[39m");
-            return sb.ToString();
-        }
+        }                    
     
         public override string ToString() {
             StringBuilder sb = new StringBuilder();
