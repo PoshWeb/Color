@@ -23,14 +23,18 @@ $Variant = '',
 # This should be low.
 # We do not want the logo to be _too_ distracting.
 [double]
-$BPM = 8
+$BPM = 8,
+
+# The height of the chevron
+[double]
+$Height = 80
 )
 
 $psChevron = '<symbol id="psChevron" viewBox="0 0 100 100">
     <polygon points="40,20 45,20 60,50 35,80 32.5,80 55,50"/>
 </symbol>'
 
-$h = 50
+$h = $height
 
 $redChevron = "height='$h%' fill='#ff4444' class='red-fill' opacity='0.9'"
 $greenChevron = "height='$h%' fill='#228844' class='green-fill' opacity='0.9'"
