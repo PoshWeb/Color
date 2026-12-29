@@ -8,10 +8,14 @@
     and should occupy four bytes in memory.
 
     It contains _several_ helper methods and properties to let us manipulate color.
+
+    It also contains many overloads, allowing us to cast the color to a variety of other types.
 .NOTES
-    Not yet perfect (none of us are)
+    Not yet perfect (none of us are).
 .EXAMPLE
     [Color.RGBA]::new(0x4488ff)
+.EXAMPLE
+    [Color.RGBA]::new(0x4488ff) -as [Numerics.Vector4]
 .EXAMPLE
     foreach ($y in 1..$host.UI.RawUI.BufferSize.Height) {
         $color = [Color.RGBA]::new(
@@ -164,17 +168,17 @@ $Operator = @(
         public static explicit operator Vector3($TypeName other) {
             return new Vector3(
                 (float)other.PercentRed,
-                (float)other.PercentBlue,
-                (float)other.PercentGreen
+                (float)other.PercentGreen,
+                (float)other.PercentBlue
             );
         }
 
         public static explicit operator Vector4($TypeName other) {
             return new Vector4(
                 (float)other.PercentRed,
-                (float)other.PercentBlue,
                 (float)other.PercentGreen,
-                (float)other.Opacity     
+                (float)other.PercentBlue,
+                (float)other.Opacity
             );
         }
             
@@ -385,9 +389,27 @@ $Property = @(
                 };
             }
         }
-            
+"@
+
+@"
         public byte[] PixelData {
             get {return (byte[])this;}
+        }
+        
+        public uint UIntRGBA {
+            get {return (uint)this;}
+        }
+"@
+
+@"        
+        public byte[] ARGBPixelData {
+            get {
+                return new byte[] { this.Alpha, this.Red, this.Green, this.Blue };
+            }
+        }
+            
+        public uint UIntARGB {
+            get {return BitConverter.ToUInt32(this.ARGBPixelData);}
         }
 "@
         
@@ -493,6 +515,17 @@ $Method = @(
 
         public $TypeName Darken(double amount) {
             return $TypeName.FromHSL(this.Hue, this.Saturation, this.Luma - amount);
+        }
+"@
+
+@"
+        public $TypeName Invert() {
+            return new $TypeName(
+                (byte)(255 - this.Red),
+                (byte)(255 - this.Green),
+                (byte)(255 - this.Blue),
+                this.Alpha
+            );
         }
 "@
 
