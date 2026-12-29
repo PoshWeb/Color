@@ -137,6 +137,19 @@ $Constructor = @(
             this.Blue = blue;
             this.Alpha = alpha;
         }
+
+        public $TypeName(Vector3 rgb) {
+            this.Red = (byte)Math.Round((rgb.X * 255.0) % 256);
+            this.Green = (byte)Math.Round((rgb.Y * 255.0) % 256);
+            this.Blue = (byte)Math.Round((rgb.Z * 255.0) % 256);
+        }
+
+        public $TypeName(Vector4 rgba) {
+            this.Red = (byte)Math.Round((rgba.X * 255.0) % 256);
+            this.Green = (byte)Math.Round((rgba.Y * 255.0) % 256);
+            this.Blue = (byte)Math.Round((rgba.Z * 255.0) % 256);
+            this.Alpha = (byte)Math.Round((rgba.W * 255.0) % 256);
+        }
         
         public $TypeName(double red, double green, double blue, double alpha) {
             this.Red = (byte)Math.Floor(byte.MaxValue * (red % 1));
@@ -159,7 +172,7 @@ $Operator = @(
         }
 "@
 @"
-       public static explicit operator byte[]($TypeName other) {        
+        public static explicit operator byte[]($TypeName other) {        
             return new byte[] {                
                 other.Red, other.Green, other.Blue, other.Alpha
             };
@@ -184,7 +197,7 @@ $Operator = @(
             
         public static explicit operator uint($TypeName other) {
             return BitConverter.ToUInt32((byte[])other);
-        }
+        }            
 "@
 ),
 
@@ -198,7 +211,7 @@ $Property = @(
             set {
                 this.Red = (byte)Math.Round(
                     (value * (double)byte.MaxValue) % 
-                        (double)byte.MaxValue
+                        ((double)(byte.MaxValue) + 1)
                 );
             }
         }
@@ -210,7 +223,7 @@ $Property = @(
             set {
                 this.Green = (byte)Math.Round(
                     (value * (double)byte.MaxValue) % 
-                        (double)byte.MaxValue
+                        ((double)(byte.MaxValue) + 1)
                 );
             }
         }
@@ -222,7 +235,7 @@ $Property = @(
             set {
                 this.Blue = (byte)Math.Round(
                     (value * (double)byte.MaxValue) % 
-                        (double)byte.MaxValue
+                        ((double)(byte.MaxValue) + 1)
                 );
             }
         }
@@ -234,7 +247,7 @@ $Property = @(
             set {
                 this.Alpha = (byte)Math.Round(
                     (value * (double)byte.MaxValue) % 
-                        (double)byte.MaxValue
+                        ((double)(byte.MaxValue) + 1)
                 );
             }
         }
