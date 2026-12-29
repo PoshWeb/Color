@@ -336,11 +336,11 @@ $Property = @(
         public string ANSI {
             get {
                 StringBuilder sb = new StringBuilder();
-                sb.Append(String.Format("{0:x2}", color.Red));
+                sb.Append(String.Format("{0:x2}", this.Red));
                 sb.Append("/");
-                sb.Append(String.Format("{0:x2}", color.Green));
+                sb.Append(String.Format("{0:x2}", this.Green));
                 sb.Append("/");
-                sb.Append(String.Format("{0:x2}", color.Blue));                
+                sb.Append(String.Format("{0:x2}", this.Blue));                
                 return sb.ToString();
             }
         }
@@ -544,11 +544,7 @@ $Method = @(
             sb.Append("]4;");
             sb.Append(index);            
             sb.Append(";rgb:");
-            sb.Append(String.Format("{0:x2}", color.Red));
-            sb.Append("/");
-            sb.Append(String.Format("{0:x2}", color.Green));
-            sb.Append("/");
-            sb.Append(String.Format("{0:x2}", color.Blue));
+            sb.Append(color.ANSI);
             sb.Append((char)27);
             sb.Append("\\");
             return sb.ToString();
