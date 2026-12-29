@@ -329,6 +329,20 @@ $Property = @(
             }
         }
 
+        public string Hex {
+            get {
+                StringBuilder sb = new StringBuilder();
+                sb.Append("#");
+                sb.Append(String.Format("{0:x2}", this.Red));
+                sb.Append(String.Format("{0:x2}", this.Green));
+                sb.Append(String.Format("{0:x2}", this.Blue));
+                if (this.Alpha != 255) {
+                    sb.Append(String.Format("{0:x2}", this.Alpha));
+                }
+                return sb.ToString();
+            }
+        }        
+
         public string CSS {
             get {
                 StringBuilder sb = new StringBuilder();
@@ -362,17 +376,14 @@ $Property = @(
             }
         }
 
-        public string EmptyBlock {
+        public string Preview {
             get {
                 StringBuilder sb = new StringBuilder();
                 sb.Append($TypeName.SetConsoleForeground(this));
                 sb.Append($TypeName.SetConsoleBackground(this));
                 sb.Append(" ");
-                sb.Append($TypeName.SetConsoleBackground(this));
-                sb.Append((char)27);
-                sb.Append("[39m");
-                sb.Append((char)27);
-                sb.Append("[49m");
+                sb.Append($TypeName.ResetConsoleBackground());
+                sb.Append($TypeName.ResetConsoleForeground());
                 return sb.ToString();
             }
         }
@@ -470,32 +481,18 @@ $Property = @(
 $Method = @(
 @"
         public string ToString(string message) {
-            StringBuilder sb = new StringBuilder();
-            sb.Append($TypeName.SetConsoleForeground(this));
-            sb.Append(message);
-            sb.Append((char)27);
-            sb.Append("[39m");
-            return sb.ToString();
-        }                    
+            return this.WriteConsole(message);
+        }
     
         public override string ToString() {
-            StringBuilder sb = new StringBuilder();
-            sb.Append("#");            
-
-            string red = Convert.ToString(this.Red, 16);
-            sb.Append(red);
-            string green = Convert.ToString(this.Green, 16);
-            sb.Append(green);
-            string blue = Convert.ToString(this.Blue, 16);
-            sb.Append(blue);
-            if (this.Alpha != 255) {
-                string alpha = Convert.ToString(this.Alpha, 16);
-                sb.Append(alpha);
-            }
-            
-            return sb.ToString();
+            return this.Hex;
         }
 
+        /// <summary>
+        /// Compares colors
+        /// If the color is exactly the same, returns 0
+        /// Otherwise, compares the luma, and breaks a tie with the opacity.
+        /// </summary>
         public Int32 CompareTo(object other) {
             if (other is $TypeName) {
                 $TypeName otherColor = ($TypeName)other;
@@ -507,10 +504,26 @@ $Method = @(
                 ) {
                     return 0;    
                 }
-                // If we are not an exact match, compare with lumas, scaled to bytes
+                // If we are not an exact match, compare with lumas
+                // If the lumas are the same, compare with opacity
+                // scale our comparisons to bytes the maximize the useful information returned
+                if (this.Luma == otherColor.Luma) {
+                    return (Int32)((this.Opacity - otherColor.Opacity) * 255);
+                }
+                
                 return (Int32)((this.Luma - otherColor.Luma) * 255);
             }
-            return -1;            
+
+            // If the other is a unit
+            if (other is uint) {
+                // make ourselves a unit
+                // and compare the difference
+                return (Int32)(
+                    (uint)this - (uint)other
+                );
+            }            
+
+            return -1;
         }
                 
 "@

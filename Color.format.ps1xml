@@ -22,7 +22,10 @@
             <Label>Alpha</Label>
           </TableColumnHeader>
           <TableColumnHeader>
-            <Label>EmptyBlock</Label>
+            <Label>Hex</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Preview</Label>
           </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
@@ -41,7 +44,12 @@
                 <PropertyName>Alpha</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
-                <PropertyName>EmptyBlock</PropertyName>
+                <PropertyName>Hex</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+        $_.Preview -replace ' ', (' '  * "Preview".Length )
+    </ScriptBlock>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
