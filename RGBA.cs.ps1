@@ -365,9 +365,10 @@ $Property = @(
         public string EmptyBlock {
             get {
                 StringBuilder sb = new StringBuilder();
-                sb.Append($TypeName.SetTerminalForegroundColor(this));
-                sb.Append($TypeName.SetTerminalBackgroundColor(this));
+                sb.Append($TypeName.SetConsoleForeground(this));
+                sb.Append($TypeName.SetConsoleBackground(this));
                 sb.Append(" ");
+                sb.Append($TypeName.SetConsoleBackground(this));
                 sb.Append((char)27);
                 sb.Append("[39m");
                 sb.Append((char)27);
@@ -470,7 +471,7 @@ $Method = @(
 @"
         public string ToString(string message) {
             StringBuilder sb = new StringBuilder();
-            sb.Append($TypeName.SetTerminalForegroundColor(this));
+            sb.Append($TypeName.SetConsoleForeground(this));
             sb.Append(message);
             sb.Append((char)27);
             sb.Append("[39m");
@@ -553,9 +554,9 @@ $Method = @(
         }
 "@
 
-# Terminal Friendliness
+# Console Friendliness
 @"
-        public static string SetTerminalForegroundColor($TypeName color) {
+        public static string SetConsoleForeground($TypeName color) {
             StringBuilder sb = new StringBuilder();
             sb.Append((char)27);
             sb.Append("[38;2;");
@@ -567,8 +568,15 @@ $Method = @(
             sb.Append("m");                
             return sb.ToString();
         }
+            
+        public static string ResetConsoleForeground() {
+            StringBuilder sb = new StringBuilder();
+            sb.Append((char)27);
+            sb.Append("[39m");
+            return sb.ToString();
+        }
 
-        public static string SetTerminalBackgroundColor($TypeName color) {
+        public static string SetConsoleBackground($TypeName color) {
             StringBuilder sb = new StringBuilder();
             sb.Append((char)27);
             sb.Append("[48;2;");
@@ -581,7 +589,14 @@ $Method = @(
             return sb.ToString();
         }
 
-        public static string SetTerminalColor($TypeName color, int index) {
+        public static string ResetConsoleBackground() {
+            StringBuilder sb = new StringBuilder();
+            sb.Append((char)27);
+            sb.Append("[49m");
+            return sb.ToString();
+        }
+
+        public static string SetConsoleColor($TypeName color, int index) {
             index = index % 255;
             if (index < 0) { index = 255 - index; }
 
@@ -593,6 +608,14 @@ $Method = @(
             sb.Append(color.ANSI);
             sb.Append((char)27);
             sb.Append("\\");
+            return sb.ToString();
+        }
+            
+        public string WriteConsole(string message) {
+            StringBuilder sb = new StringBuilder();
+            sb.Append($TypeName.SetConsoleForeground(this));
+            sb.Append(message);
+            sb.Append($TypeName.ResetConsoleForeground());
             return sb.ToString();
         }
 "@
